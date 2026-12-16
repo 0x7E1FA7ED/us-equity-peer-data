@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>us-equity-peer-data</title>
+  <style>
+    :root {
+      --ink: #0f0f0f;
+      --body: #3a3a3a;
+      --line: rgba(0, 0, 0, 0.1);
+      --pill: #cecece;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--body);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      margin: 36px 0 12px;
+      color: var(--ink);
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0 0 12px; }
+    .switch {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      flex: none;
+    }
+    .switch button {
+      appearance: none;
+      border: 0;
+      background: var(--pill);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .switch button[aria-pressed="true"] {
+      background: #0f0f0f;
+      color: #fff;
+    }
+    .switch button:focus-visible {
+      outline: 2px solid #061daa;
+      outline-offset: 2px;
+    }
+    pre {
+      margin: 0 0 12px;
+      padding: 14px 16px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f6f6f6;
+      border-radius: 12px;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    ul { margin: 0 0 12px; padding-left: 1.2em; }
+    li { margin: 4px 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>us-equity-peer-data</h1>
+      <div class="switch" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </header>
+
+    <section data-panel="zh">
+      <p>这是一个 Agent Skill，用来为使用者自定的美股或在美上市股票池，准备可追溯、可复算的同行比较数据。</p>
+      <p>内容覆盖估值、增长、盈利质量和价格趋势。交付物是 UTF-8 CSV 和 README。它不做综合评分，不做投资排名，不给买卖建议，也不用于回答单只股票的即时现价。</p>
+
+      <h2>仓库内容</h2>
+      <ul class="files">
+        <li><code>SKILL.md</code>：Skill 说明。安装名是 us-equity-peer-data。</li>
+        <li><code>references/schema.md</code>：最小 CSV 表头、主键、日期、币种、单位和缺失值约定。</li>
+        <li><code>scripts/validate.py</code>：离线验证器。独立复算已交付的表，并写出 JSON 报告。</li>
+      </ul>
+      <p>中文标题「美股股票池可比数据」保留在 <code>SKILL.md</code> 正文里。frontmatter 的 <code>name</code> 是英文短名 <code>us-equity-peer-data</code>，与文件夹名一致。</p>
+
+      <h2>安装</h2>
+      <p>把 <code>us-equity-peer-data</code> 文件夹复制到所用 agent 的 skills 目录。文件夹里必须有 <code>SKILL.md</code>。</p>
+
+      <h2>使用</h2>
+      <p>向 agent 提供股票池：代码、公司名和预先确定的分组。股票池是必需项。如果没有指定价格基准日或窗口，skill 会采用默认值并记录：</p>
+      <ul>
+        <li>价格基准：股票池共同的最近一个已完成美股交易日。</li>
+        <li>财务窗口：最近 8 个已公布财季。</li>
+        <li>趋势窗口：最近 24 个月的月末交易日。</li>
+      </ul>
+      <p>默认只交付公司级数据。分部、正式指引、分析师预期和筛选器界面，只在明确要求时才做。</p>
+
+      <h2>验收</h2>
+      <p>在 skill 文件夹中运行：</p>
+      <pre><code>python scripts/validate.py &lt;delivery_dir&gt; --json &lt;delivery_dir&gt;/validation_report.json</code></pre>
+      <p>验证器只用 Python 标准库。它检查必需文件、每项 TTM 背后的连续四个财季、累计现金流的推算、空值与已确认的零值、企业价值各项是否同一资产负债表日、市值和 ADS 比例、来源编号能否解析、分拆期间标记，以及截止日之后才披露的事实。退出码不是 0，表示这份交付还没有通过。</p>
+
+    </section>
+
+    <section data-panel="en" hidden>
+      <p>An Agent Skill for preparing traceable, recalculable peer-comparison data for a user-defined pool of US-listed stocks.</p>
+      <p>It covers valuation, growth, profitability quality, and price trends. It delivers UTF-8 CSV files and a README. It does not produce a composite score, an investment ranking, or a buy or sell recommendation. It is also not for answering the current price of a single stock.</p>
+
+      <h2>What is in this repository</h2>
+      <ul class="files">
+        <li><code>SKILL.md</code>: Skill instructions. The install name is us-equity-peer-data.</li>
+        <li><code>references/schema.md</code>: Minimum CSV headers, keys, dates, currency, units, and missing-value rules.</li>
+        <li><code>scripts/validate.py</code>: Offline validator. Recalculates delivered tables and writes a JSON report.</li>
+      </ul>
+      <p>The Chinese title 美股股票池可比数据 is kept in the body of <code>SKILL.md</code>. The frontmatter <code>name</code> is the English slug <code>us-equity-peer-data</code>, which matches the folder name.</p>
+
+      <h2>Install</h2>
+      <p>Copy the <code>us-equity-peer-data</code> folder into the skills directory used by your agent. The folder must contain <code>SKILL.md</code>.</p>
+
+      <h2>Use</h2>
+      <p>Give the agent a stock pool: tickers, company names, and the predetermined groups. The pool is required. If the price date or windows are omitted, the skill records the defaults it adopted:</p>
+      <ul>
+        <li>Price basis: the latest completed US trading day shared by the pool.</li>
+        <li>Financial window: the latest 8 published fiscal quarters.</li>
+        <li>Trend window: month-end trading days for the latest 24 months.</li>
+      </ul>
+      <p>Company-level data is the default deliverable. Segments, formal guidance, analyst estimates, and a screener UI are included only when requested.</p>
+
+      <h2>Validate</h2>
+      <p>From the skill folder:</p>
+      <pre><code>python scripts/validate.py &lt;delivery_dir&gt; --json &lt;delivery_dir&gt;/validation_report.json</code></pre>
+      <p>The validator uses the Python standard library only. It checks required files, the four consecutive fiscal quarters behind each TTM metric, cumulative cash-flow derivation, blanks versus confirmed zeros, enterprise-value inputs on the same balance-sheet date, market cap and ADS ratios, resolvable source IDs, spin-period labels, and facts filed after a cutoff. A nonzero exit means the delivery has not passed.</p>
+
+    </section>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll(".switch button");
+    const panels = document.querySelectorAll("[data-panel]");
+    function setLang(lang) {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.lang === lang ? "true" : "false");
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== lang;
+      });
+    }
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => setLang(button.dataset.lang));
+    });
+  </script>
+</body>
+</html>
