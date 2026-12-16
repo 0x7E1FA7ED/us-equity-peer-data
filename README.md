@@ -2,6 +2,17 @@
 
 [中文](#中文) | [English](#english)
 
+## 截图 / Screenshots
+
+<table>
+  <tr>
+    <td width="33%"><img src="screenshots/01-home.png" alt="筛选器首页 / Screener home"></td>
+    <td width="33%"><img src="screenshots/02-storage.png" alt="存储与数据存储分组 / Storage and data storage group"></td>
+    <td width="33%"><img src="screenshots/03-drawer.png" alt="SNDK 公司详情与估值输入 / SNDK company details and valuation inputs"></td>
+  </tr>
+</table>
+
+
 ## 中文
 
 这是一个 Agent Skill，用来为使用者自定的美股或在美上市股票池，准备可追溯、可复算的同行比较数据。
